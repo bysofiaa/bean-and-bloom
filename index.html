@@ -281,7 +281,23 @@ function sel(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',o
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length])})});
 // form
 document.querySelector('[name=date]').min=new Date().toISOString().slice(0,10);
-document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const ok=document.getElementById('ok');ok.textContent='Дякуємо, '+f.get('name')+'! Столик на '+f.get('g')+' о '+f.get('time')+'. (Це демо, заявка нікуди не надсилається.)';ok.hidden=false;e.target.querySelector('button').hidden=true});
+// форма → Google Apps Script → Telegram
+const BOOKING_URL='https://script.google.com/macros/s/AKfycbxqtfSwrbNg-J-egM25NB-AC7rSy5yFKAv_SgLt0ShiCOk0kETI3bmfQHJv2LZLiMxT8A/exec';
+document.getElementById('bf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.target,btn=form.querySelector('button'),ok=document.getElementById('ok');
+ const f=Object.fromEntries(new FormData(form));
+ btn.disabled=true;btn.textContent='Надсилаємо…';
+ try{
+  await fetch(BOOKING_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(f)});
+  ok.textContent='Дякуємо, '+f.name+'! Столик на '+f.g+' о '+f.time+' заброньовано. Ми зв\'яжемося з вами для підтвердження.';
+  btn.hidden=true;
+ }catch(err){
+  ok.textContent='Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.';
+  btn.disabled=false;btn.textContent='Забронювати →';
+ }
+ ok.hidden=false;
+});
 </script>
 </body>
 </html>
