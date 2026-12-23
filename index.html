@@ -151,9 +151,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <video id="hv" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
  <span class="demo">ДЕМО-ПРОЄКТ</span>
  <div class="wrap in">
-  <span class="kicker rv">specialty coffee · з 7:30</span>
-  <h1 class="rv d1">Ранок, що <em>смакує</em></h1>
-  <p class="rv d2">Своя обсмажка, свіжа випічка і столик біля вікна, де час іде повільніше.</p>
+  <span class="kicker rv" id="hk">specialty coffee · з 7:30</span>
+  <h1 class="rv d1"><span id="ht">Ранок, що</span> <em id="ha">смакує</em></h1>
+  <p class="rv d2" id="hs">Своя обсмажка, свіжа випічка і столик біля вікна, де час іде повільніше.</p>
   <div class="cta rv d3"><a class="btn light" href="#book">Забронювати столик →</a><a class="btn line" href="#menu">Меню</a></div>
  </div>
  <span class="scroll">scroll</span>
@@ -165,10 +165,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="ritual" style="padding-top:0"><div class="wrap">
  <div class="head"><h2 class="rv">Як народжується<br>ваша чашка</h2><p class="rv d1">Три кроки, які бариста повторює щодня понад двісті разів, і щоразу ніби вперше.</p></div>
- <div class="steps">
-  <figure class="step rv" style="margin:0"><img src="step1.jpg" alt="Еспресо в білій чашці" loading="lazy"><span class="num">01</span><figcaption class="cap"><b>Еспресо</b><span>18 г зерна, 28 секунд екстракції</span></figcaption></figure>
-  <figure class="step rv d1" style="margin:0"><img src="step2.jpg" alt="Бариста наливає молоко в еспресо" loading="lazy"><span class="num">02</span><figcaption class="cap"><b>Молоко</b><span>збите до 62°, шовкова текстура</span></figcaption></figure>
-  <figure class="step rv d2" style="margin:0"><img src="step3.jpg" alt="Готовий капучино з латте-артом" loading="lazy"><span class="num">03</span><figcaption class="cap"><b>Латте-арт</b><span>малюнок, який шкода пити</span></figcaption></figure>
+ <div class="steps" id="steps">
+  <figure class="step rv" style="margin:0"><img src="images/step1.jpg" alt="Еспресо в білій чашці" loading="lazy"><span class="num">01</span><figcaption class="cap"><b>Еспресо</b><span>18 г зерна, 28 секунд екстракції</span></figcaption></figure>
+  <figure class="step rv d1" style="margin:0"><img src="images/step2.jpg" alt="Бариста наливає молоко в еспресо" loading="lazy"><span class="num">02</span><figcaption class="cap"><b>Молоко</b><span>збите до 62°, шовкова текстура</span></figcaption></figure>
+  <figure class="step rv d2" style="margin:0"><img src="images/step3.jpg" alt="Готовий капучино з латте-артом" loading="lazy"><span class="num">03</span><figcaption class="cap"><b>Латте-арт</b><span>малюнок, який шкода пити</span></figcaption></figure>
  </div>
 </div></section>
 
@@ -208,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="sig" id="signature"><div class="wrap">
  <div class="head"><div><span class="kicker">signature</span><h2 class="rv">Те, чого<br>немає ніде</h2></div><p class="rv d1">Авторські напої нашого бариста. Їх фотографують частіше, ніж нас.</p></div>
- <div class="cards">
+ <div class="cards" id="cards">
   <div class="card rv"><span class="t">хіт</span><h3>Raf «Bloom»</h3><p>Вершки, лаванда й ваніль на нашому еспресо.</p><b>120 ₴</b></div>
   <div class="card rv d1"><span class="t">new</span><h3>Matcha Tonic</h3><p>Матча, тонік і апельсин. Освіжає краще за каву.</p><b>135 ₴</b></div>
   <div class="card rv d2"><span class="t">сезон</span><h3>Pumpkin Latte</h3><p>Гарбуз, кориця й мускат. Лише до березня.</p><b>115 ₴</b></div>
@@ -243,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="box i rv d1">
   <img src="poster.jpg" alt="" aria-hidden="true">
   <h3>Чекаємо на каву</h3>
-  <dl>
+  <dl id="cdl">
    <div><dt>Адреса</dt><dd>вул. Кавова, 1 (вигадана)</dd></div>
    <div><dt>Години</dt><dd>Пн–Пт 7:30–21:00<br>Сб–Нд 9:00–22:00</dd></div>
    <div><dt>Телефон</dt><dd>+380 00 000 00 00</dd></div>
@@ -279,6 +279,17 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function sel(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});t.focus()}
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length])})});
+// ===== Контент з content.json (редагується в Pages CMS) =====
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const img=p=>String(p||'').replace(/^\/+/,'');
+function render(c){
+ if(c.hero){hk.textContent=c.hero.kicker;ht.textContent=c.hero.title;ha.textContent=c.hero.title_accent;hs.textContent=c.hero.subtitle}
+ if(c.steps&&c.steps.length){const box=document.getElementById('steps');box.replaceChildren(...c.steps.map((x,i)=>{const f=el('figure','step rv on');f.style.margin=0;const im=el('img');im.src=img(x.image);im.alt=x.title||'';im.loading='lazy';const cap=el('figcaption','cap');cap.append(el('b',null,x.title),el('span',null,x.text));f.append(im,el('span','num',String(i+1).padStart(2,'0')),cap);return f}))}
+ if(c.menu){const map={'Кава':'m1','Не кава':'m2','Десерти':'m3'};Object.values(map).forEach(id=>document.getElementById(id).replaceChildren());c.menu.forEach(x=>{const p=document.getElementById(map[x.category]||'m1');const it=el('div','item');it.append(el('span','nm',x.name),el('small',null,x.desc),el('span','pr',x.price));p.append(it)})}
+ if(c.signature){cards.replaceChildren(...c.signature.map(x=>{const d=el('div','card rv on');d.append(el('span','t',x.tag),el('h3',null,x.name),el('p',null,x.desc),el('b',null,x.price));return d}))}
+ if(c.contacts){const k=c.contacts;const row=(t,...v)=>{const w=el('div');const dd=el('dd');v.forEach((s,i)=>{if(i)dd.append(el('br'));dd.append(s)});w.append(el('dt',null,t),dd);return w};cdl.replaceChildren(row('Адреса',k.address),row('Години',k.hours_weekdays,k.hours_weekend),row('Телефон',k.phone))}
+}
+fetch('content.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(c=>c&&render(c)).catch(()=>{});
 // form
 document.querySelector('[name=date]').min=new Date().toISOString().slice(0,10);
 // форма → Google Apps Script → Telegram
