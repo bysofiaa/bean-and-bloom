@@ -1,0 +1,56 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Контент сайту
+    type: file
+    path: content.json
+    fields:
+      - name: hero
+        label: Перший екран
+        type: object
+        fields:
+          - { name: kicker, label: Надпис зверху, type: string }
+          - { name: title, label: Заголовок, type: string }
+          - { name: title_accent, label: Заголовок (курсив), type: string }
+          - { name: subtitle, label: Підзаголовок, type: text }
+      - name: steps
+        label: Як народжується чашка (3 кроки)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Назва, type: string }
+          - { name: text, label: Опис, type: string }
+          - { name: image, label: Фото, type: image }
+      - name: menu
+        label: Меню
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Категорія
+            type: select
+            options:
+              values: [Кава, Не кава, Десерти]
+          - { name: name, label: Назва, type: string }
+          - { name: desc, label: Опис, type: string }
+          - { name: price, label: Ціна, type: string }
+      - name: signature
+        label: Signature-напої
+        type: object
+        list: true
+        fields:
+          - { name: tag, label: Мітка (хіт / new / сезон), type: string }
+          - { name: name, label: Назва, type: string }
+          - { name: desc, label: Опис, type: text }
+          - { name: price, label: Ціна, type: string }
+      - name: contacts
+        label: Контакти
+        type: object
+        fields:
+          - { name: address, label: Адреса, type: string }
+          - { name: hours_weekdays, label: Години (будні), type: string }
+          - { name: hours_weekend, label: Години (вихідні), type: string }
+          - { name: phone, label: Телефон, type: string }
